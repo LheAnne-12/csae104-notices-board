@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout Practical (A–F)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #f4f7fa; color: #1f2933; }
+
+    /* GRID */
+    .board { display: grid; gap: 12px; grid-template-columns: 1fr; }
+
+    .board { margin-bottom: 32px; }
+
+    /* FLEXBOX */
+    .board-flex { display: flex; flex-wrap: wrap; gap: 12px; }
+    .board-flex .box { flex: 0 0 100%; }
+
+    /* COLOURED BOXES */
+    .box {
+      min-height: 110px;
+      padding: 16px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .a { background: #6098db; }
+    .b { background: #abccf0; }
+    .c { background: #70d8da; }
+    .d { background: #ecba80; }
+    .e { background: #e77f7f; }
+    .f { background: #977ae6; }
+
+    @media (min-width: 600px) {
+      .board { grid-template-columns: repeat(2, 1fr); }
+      .board-flex .box { flex-basis: calc((100% - 12px) / 2); }
+    }
+
+    @media (min-width: 960px) {
+      .board { grid-template-columns: repeat(3, 1fr); }
+      .board-flex .box { flex-basis: calc((100% - 24px) / 3); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Grid -->
+  <div class="board">
+    <div class="box a">A</div>
+    <div class="box b">B</div>
+    <div class="box c">C</div>
+    <div class="box d">D</div>
+    <div class="box e">E</div>
+    <div class="box f">F</div>
+  </div>
+
+  <!-- Flexbox -->
+  <div class="board-flex">
+    <div class="box a">A</div>
+    <div class="box b">B</div>
+    <div class="box c">C</div>
+    <div class="box d">D</div>
+    <div class="box e">E</div>
+    <div class="box f">F</div>
+  </div>
+
+  <!-- Grid was easier for this layout because it sets the columns in one line, while Flexbox needed calc() to size each box around the gaps. -->
+</body>
+</html>

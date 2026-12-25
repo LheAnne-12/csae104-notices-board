@@ -17,17 +17,30 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
+  display: grid; 
+  gap: 16px; 
 }
 header {
   background: var(--brand);
   color: white;
   padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 main {
-  max-width: 720px;
+  width: 100%;
+  max-width: 1100px;
   margin: 24px auto;
   padding: 0 16px;
+}
+.notices {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;      /* phone: one column */
 }
 
 .notice {
@@ -35,7 +48,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 0;      /* the grid gap now handles the spacing */
 }
 
 .tag {
@@ -50,11 +63,14 @@ footer {
   padding: 16px;
 }
 nav ul { 
-    list-style: none; margin: 0; padding: 0; 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-nav li { 
-    display: inline-block; margin-right: 16px; 
-}
+
 nav a { 
     color: white; text-decoration: none; 
 }
@@ -64,6 +80,8 @@ nav a:hover {
 
 table { 
     border-collapse: collapse; width: 100%; background: var(--surface); 
+    display: block; 
+    overflow-x: auto;
 }
 th, td { 
     border: 1px solid var(--border); padding: 8px; text-align: left; 
@@ -102,3 +120,24 @@ article p {
 /* p { color: red; } won because a direct element selector (p) 
 overrides inherited body colors and the browser's default black text. */
 
+img { max-width: 100%; height: auto; }
+
+@media (min-width: 600px) {
+  .notices { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .notices { grid-template-columns: repeat(3, 1fr); }
+  header { padding: 24px 32px; }
+  body {
+    grid-template-columns: 1fr 300px;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+  header { grid-area: header; }
+  main   { grid-area: main; }
+  aside  { grid-area: aside; }
+  footer { grid-area: footer; }
+}

@@ -20,6 +20,8 @@
   <main>
     <section id="notices">
       <h2>Notices</h2>
+      <!-- Week 3: wrapper for the Grid -->
+      <div class="notices">
       <article class="notice">
         <h2>Library hours extended</h2>
         <p class="meta">
@@ -43,28 +45,30 @@
     </p>
         <p>The Computer Science Club is conducting a hackathon in December. If you're interested, register now.</p>
       </article>
-    </section>
 
-    <section id="deadlines">
-      <h2>Categories</h2>
-      <ul>
-        <li>Academic</li>
-        <li>Events</li>
-        <li>Administrative</li>
-      </ul>
-
-      <h2>Upcoming deadlines</h2>
-      <table>
-        <caption>Deadlines this month</caption>
-        <thead>
-          <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Enrolment ends</td><td>20 January</td></tr>
-          <tr><td>Programming contest registration</td><td>25 January</td></tr>
-          <tr><td>Midterm examination permit submission</td><td>28 January</td></tr>
-        </tbody>
-      </table>
+      <!-- Week 3: three more notices (six in total) -->
+      <article class="notice">
+        <h2>Foundation Day</h2>
+        <p class="meta">
+          <time datetime="2027-01-15">15 January 2027</time> · <span class="tag">Events</span>
+        </p>
+        <p>Join the booths, games and performances on Foundation Day.</p>
+      </article>
+      <article class="notice">
+        <h2>Clearance signing</h2>
+        <p class="meta">
+          <time datetime="2027-01-18">18 January 2027</time> · <span class="tag">Administrative</span>
+        </p>
+        <p>Bring your clearance form to each office for signing.</p>
+      </article>
+      <article class="notice">
+        <h2>Tree planting activity</h2>
+        <p class="meta">
+          <time datetime="2027-01-22">22 January 2027</time> · <span class="tag">Events</span>
+        </p>
+        <p>Volunteers will meet at the campus grounds for tree planting.</p>
+      </article>
+      </div>
     </section>
 
     <section id="submit">
@@ -98,6 +102,31 @@
       </form>
     </section>
   </main>
+
+  <!-- Week 3: deadlines section moved here, inside an aside -->
+  <aside>
+    <section id="deadlines">
+      <h2>Categories</h2>
+      <ul>
+        <li>Academic</li>
+        <li>Events</li>
+        <li>Administrative</li>
+      </ul>
+
+      <h2>Upcoming deadlines</h2>
+      <table>
+        <caption>Deadlines this month</caption>
+        <thead>
+          <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Enrolment ends</td><td>20 January</td></tr>
+          <tr><td>Programming contest registration</td><td>25 January</td></tr>
+          <tr><td>Midterm examination permit submission</td><td>28 January</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </aside>
   <footer>
     <p>College of Computer Science, DMMMSU-SLUC</p>
   </footer>
